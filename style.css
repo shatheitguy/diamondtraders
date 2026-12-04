@@ -1,0 +1,70 @@
+:root {
+  --bg: #fbf8f6; --card: #ffffff; --ink: #1d1416; --muted: #6b5f62; --line: #ece4e1;
+  --brand: #d71f2b; --brand-2: #f2a516; --soft: #fff1ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0b0c; --card: #191416; --ink: #f6eeee; --muted: #b3a6a8; --line: #2c2326;
+    --brand: #ff4a52; --brand-2: #ffbe3d; --soft: #2a1517;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e0b0c; --card: #191416; --ink: #f6eeee; --muted: #b3a6a8; --line: #2c2326;
+  --brand: #ff4a52; --brand-2: #ffbe3d; --soft: #2a1517;
+}
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", Roboto, -apple-system, Helvetica, Arial, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased }
+a { color: var(--brand) }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px }
+
+nav { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); position: sticky; top: 0; backdrop-filter: blur(12px); z-index: 5 }
+nav .wrap { display: flex; align-items: center; gap: 10px; min-height: 58px; flex-wrap: wrap }
+nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); text-decoration: none }
+nav .brand img { width: 32px; height: 32px; border-radius: 8px }
+nav .links { margin-left: auto; display: flex; gap: 18px; font-size: 14.5px }
+nav .links a { color: var(--muted); text-decoration: none }
+nav .links a:hover, nav .links a[aria-current] { color: var(--ink) }
+
+.hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center }
+.hero h1 { font-size: clamp(34px, 6vw, 54px); line-height: 1.08; letter-spacing: -.02em }
+.hero h1 span { color: var(--brand) }
+.hero p.lead { font-size: 18px; color: var(--muted); margin-top: 16px; max-width: 560px }
+.hero img { width: 100%; max-width: 340px; justify-self: center; border-radius: 28%; box-shadow: 0 24px 60px rgba(215, 31, 43, .28) }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px }
+.tags span { background: var(--soft); color: var(--brand); border-radius: 999px; padding: 5px 12px; font-size: 13.5px; font-weight: 600 }
+
+section { padding: 36px 0 }
+h2 { font-size: 26px; letter-spacing: -.01em; margin-bottom: 18px }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px }
+.card h3 { font-size: 17px; margin-bottom: 6px }
+.card p { color: var(--muted); font-size: 15px }
+.card .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--soft); color: var(--brand); display: grid; place-items: center; margin-bottom: 12px }
+
+.contact { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px }
+.contact .card b { display: block; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px }
+.contact .card a, .contact .card span { font-size: 16px; font-weight: 600; word-break: break-word }
+
+/* document pages */
+.doc { padding: 44px 0 30px; max-width: 760px }
+.doc h1 { font-size: clamp(30px, 5vw, 40px); letter-spacing: -.02em }
+.doc .date { color: var(--muted); margin: 6px 0 26px; font-size: 14.5px }
+.doc h2 { font-size: 21px; margin: 30px 0 10px }
+.doc p, .doc li { font-size: 16px; margin-bottom: 10px }
+.doc ul, .doc ol { padding-left: 22px }
+.doc .note { background: var(--soft); border-radius: 14px; padding: 14px 16px; margin: 18px 0 }
+table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top }
+th { color: var(--muted); font-weight: 600; font-size: 13.5px }
+.tablewrap { overflow-x: auto }
+
+footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 22px 0 34px; color: var(--muted); font-size: 14px }
+footer .wrap { display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between }
+footer a { color: var(--muted) }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; padding-top: 36px; text-align: left }
+  .hero img { max-width: 180px; order: -1; justify-self: start }
+  .grid, .contact { grid-template-columns: 1fr }
+  nav .links { gap: 14px; font-size: 14px }
+}
