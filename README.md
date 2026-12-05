@@ -20,7 +20,7 @@ Add `?lang=en`, `?lang=ta` or `?lang=tl` to any link to open it in that language
 - `index.html`, `privacy.html`, `delete-account.html` — the pages (each has Tamil, English and Tanglish text)
 - `style.css` — design (white theme); after changing it, bump `style.css?v=N` in the pages
 - `lang.js` — language switch (remembers the visitor's choice)
-- `img/` — product pictures used in the phone on the home page
+- `img/` — real product photos (Aachi, Dettol) shown in the phone on the home page, taken from the app
 
 Served by GitHub Pages from the `main` branch.
 
